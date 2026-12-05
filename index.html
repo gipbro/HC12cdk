@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CDK Studio — Kho Ứng Dụng Android & Tối Ưu Game</title>
+    <title>HC12cdk — Kho Ứng Dụng Android & Tối Ưu Game</title>
     <style>
         :root {
             --bg-dark: #060913;
@@ -24,7 +24,6 @@
             min-height: 100vh;
             line-height: 1.6;
         }
-        /* Thanh menu trên cùng */
         nav {
             position: sticky;
             top: 0;
@@ -38,7 +37,7 @@
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--glass-border);
         }
-        .logo { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
+        .logo { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 4px; }
         .logo span { color: var(--accent); }
         .nav-btn {
             background: var(--glass-bg);
@@ -49,11 +48,7 @@
             text-decoration: none;
             font-size: 13px;
             font-weight: 600;
-            transition: 0.2s;
         }
-        .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-        /* Khu vực giới thiệu chính */
         .container { max-width: 1040px; margin: 0 auto; padding: 40px 20px; }
         .hero { text-align: center; margin-bottom: 50px; }
         .pill-tag {
@@ -69,9 +64,7 @@
         }
         .hero h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; margin-bottom: 14px; line-height: 1.2; }
         .hero p { color: var(--text-muted); max-width: 580px; margin: 0 auto; font-size: 15px; }
-
-        /* Lưới thẻ ứng dụng */
-        .section-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+        .section-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
         .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 50px; }
         .app-card {
             background: var(--glass-bg);
@@ -83,16 +76,14 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.25s, border-color 0.25s;
         }
-        .app-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.45); }
         .app-header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
         .app-icon {
             width: 58px; height: 58px;
             border-radius: 16px;
             background: linear-gradient(135deg, #0ea5e9, #6366f1);
             display: flex; align-items: center; justify-content: center;
-            font-size: 24px; font-weight: 800; color: #fff;
+            font-size: 22px; font-weight: 800; color: #fff;
             box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
         }
         .app-meta h3 { font-size: 18px; font-weight: 700; }
@@ -121,10 +112,7 @@
             color: var(--text-muted);
             font-weight: 600;
             font-size: 14px;
-            cursor: not-allowed;
         }
-
-        /* Khung hướng dẫn Shizuku */
         .guide-box {
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
@@ -136,14 +124,13 @@
         .step { background: rgba(0, 0, 0, 0.25); padding: 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); }
         .step b { display: block; color: #fff; margin-bottom: 6px; font-size: 14px; }
         .step p { font-size: 13px; color: var(--text-muted); }
-
         footer { text-align: center; padding: 30px 20px; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--glass-border); margin-top: 40px; }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">CDK<span>Studio</span></div>
+        <div class="logo">HC12<span>cdk</span></div>
         <a href="#huong-dan" class="nav-btn">Cách bật Shizuku</a>
     </nav>
 
@@ -156,7 +143,6 @@
 
         <div class="section-title">📱 Danh sách ứng dụng</div>
         <div class="app-grid">
-            <!-- Ứng dụng 1: HClass -->
             <div class="app-card">
                 <div>
                     <div class="app-header">
@@ -170,16 +156,14 @@
                 </div>
                 <div>
                     <div class="specs">
-                        <span>📦 ~22 MB</span>
+                        <span>📦 ~24 MB</span>
                         <span>🤖 Android 12+</span>
                         <span>⚡ Cần Shizuku</span>
                     </div>
-                    <a href="https://github.com/gipbro/th-ng-b-o-k-nh-l-ng-beta/releases/download/v1.0/app-debug.apk
-" class="btn-download">⬇️ Tải xuống HClass APK</a>
+                    <a href="https://github.com" class="btn-download">⬇️ Tải xuống HClass APK</a>
                 </div>
             </div>
 
-            <!-- Ứng dụng 2: Roblox Launcher (Chờ bạn làm xong gắn link vào đây) -->
             <div class="app-card">
                 <div>
                     <div class="app-header">
@@ -222,9 +206,8 @@
     </div>
 
     <footer>
-        © 2026 CDK Studio • Kênh chia sẻ ứng dụng chính thức trên TikTok
+        © 2026 HC12cdk • Dựa trên mã nguồn mở SmartIsland của Animesh Gupta
     </footer>
 
 </body>
 </html>
-
