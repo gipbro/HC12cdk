@@ -8,7 +8,6 @@
         :root {
             --bg-black: #000000;
             --glass-bg: rgba(255, 255, 255, 0.04);
-            --glass-highlight: rgba(255, 255, 255, 0.16);
             --glass-border: rgba(255, 255, 255, 0.14);
             --text-main: #ffffff;
             --text-muted: #9ca3af;
@@ -23,7 +22,6 @@
             min-height: 100vh;
             line-height: 1.6;
         }
-        /* Thanh menu kính lỏng trên cùng */
         nav {
             position: sticky;
             top: 0;
@@ -52,7 +50,6 @@
             transition: 0.25s;
         }
         .nav-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.35); }
-
         .container { max-width: 1040px; margin: 0 auto; padding: 45px 20px; }
         .hero { text-align: center; margin-bottom: 52px; }
         .pill-tag {
@@ -77,8 +74,6 @@
             -webkit-text-fill-color: transparent;
         }
         .hero p { color: var(--text-muted); max-width: 580px; margin: 0 auto; font-size: 15px; }
-
-        /* Lưới thẻ kính lỏng đen (Dark Liquid Glass Cards) */
         .section-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; color: #f4f4f5; }
         .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 50px; }
         .app-card {
@@ -120,7 +115,6 @@
             margin-bottom: 20px; padding-top: 12px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
-        /* Nút tải phong cách kính bạc phát sáng */
         .btn-download {
             display: block;
             text-align: center;
@@ -133,6 +127,7 @@
             text-decoration: none;
             box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15), inset 0 1px 0 #ffffff;
             transition: transform 0.2s, opacity 0.2s;
+            cursor: pointer;
         }
         .btn-download:hover { opacity: 0.92; transform: scale(1.01); }
         .btn-soon {
@@ -147,8 +142,6 @@
             font-size: 14px;
             cursor: not-allowed;
         }
-
-        /* Khung hướng dẫn Shizuku kính đen */
         .guide-box {
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
             backdrop-filter: blur(24px);
@@ -169,7 +162,6 @@
         }
         .step b { display: block; color: #f4f4f5; margin-bottom: 6px; font-size: 14px; }
         .step p { font-size: 13px; color: var(--text-muted); }
-
         footer {
             text-align: center;
             padding: 30px 20px;
@@ -213,7 +205,7 @@
                         <span>🤖 Android 12+</span>
                         <span>⚡ Cần Shizuku</span>
                     </div>
-                    <a href="https://github.com" class="btn-download">⬇️ Tải xuống HClass APK</a>
+                    <a id="dl-hclass" href="#" class="btn-download">⬇️ Tải xuống HClass APK</a>
                 </div>
             </div>
 
@@ -230,3 +222,12 @@
                 </div>
                 <div>
                     <div class="specs">
+                        <span>🚀 Tăng FPS</span>
+                        <span>🧹 Dọn RAM</span>
+                        <span>⚡ Cần Shizuku</span>
+                    </div>
+                    <div class="btn-soon">⏳ Đang hoàn thiện bản Beta</div>
+                </div>
+            </div>
+        </div>
+
