@@ -37,7 +37,10 @@ nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between
 .c-desc{color:#cbd5e1;font-size:14px;margin-bottom:20px;position:relative;z-index:1}
 .specs{display:flex;gap:12px;font-size:12px;color:#e2e8f0;margin-bottom:20px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);position:relative;z-index:1}
 .btn-glass{position:relative;z-index:1;display:block;width:100%;text-align:center;padding:15px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(168,85,247,.28),rgba(56,189,248,.28));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:800;font-size:15px;text-decoration:none;text-shadow:0 2px 8px rgba(0,0,0,.6);box-shadow:0 12px 30px rgba(168,85,247,.35),inset 0 2px 2px rgba(255,255,255,.7),inset 0 -2px 4px rgba(0,0,0,.35);transition:.25s;cursor:pointer}
+.btn-glass:hover{filter:brightness(1.12)}
 .btn-glass:active{transform:scale(0.97)}
+.dl-note{display:none;margin-top:10px;font-size:12px;color:#cbd5e1;text-align:center;position:relative;z-index:1}
+.dl-note a{color:#7dd3fc;text-decoration:underline;font-weight:600}
 .btn-soon{position:relative;z-index:1;display:block;width:100%;text-align:center;padding:15px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#e2e8f0;font-weight:700;font-size:15px;cursor:default}
 .guide{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));backdrop-filter:blur(26px);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:28px}
 .guide h2{font-size:19px;margin-bottom:18px;background:linear-gradient(90deg,#e9d5ff,#7dd3fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -68,13 +71,8 @@ footer{text-align:center;padding:30px 20px;color:#94a3b8;font-size:13px;border-t
 </div>
 <div>
 <div class="specs"><span>📦 ~25.6 MB</span><span>🤖 Android 12+</span><span>⚡ Cần Shizuku</span></div>
-<button onclick="taiFile()" class="btn-glass">⬇️ Tải xuống HClass (app-debug.apk)</button>
-<script>
-function taiFile() {
-  var d = atob("Z2l0aHViLmNvbQ==");
-  window.location.href = "https://" + d + "/gipbro/th-ng-b-o-k-nh-l-ng-beta/releases/latest/download/app-debug.apk";
-}
-</script>
+<a id="btn-dl-hclass" href="https://github.com" download="HClass-Liquid-Glass.apk" onclick="taiFile(event)" class="btn-glass">⬇️ Tải xuống HClass (app-debug.apk)</a>
+<div id="dl-note" class="dl-note">Nếu trình duyệt chưa tự tải, <a id="direct-link" href="https://github.com" download="HClass-Liquid-Glass.apk">bấm vào đây để tải trực tiếp</a>.</div>
 </div>
 </div>
 <div class="card iphone-crystal">
@@ -93,10 +91,3 @@ function taiFile() {
 <div class="steps">
 <div class="step"><b>Bước 1: Cài đặt Shizuku</b><p>Tải ứng dụng Shizuku miễn phí trực tiếp từ cửa hàng Google Play về điện thoại của bạn.</p></div>
 <div class="step"><b>Bước 2: Bật Gỡ lỗi không dây</b><p>Vào <i>Cài đặt &gt; Tùy chọn nhà phát triển</i>, bật <b>Gỡ lỗi không dây</b> và ghép nối mã 6 số với Shizuku.</p></div>
-<div class="step"><b>Bước 3: Cấp quyền 1 chạm</b><p>Mở ứng dụng vừa tải, bấm nút <b>Chạy thiết lập tự động qua Shizuku</b> để cấp toàn bộ quyền chỉ với 1 chạm.</p></div>
-</div>
-</div>
-</div>
-<footer>© 2026 HC12cdk • Thiết kế Kính trong suốt chuẩn iPhone</footer>
-<script>
-const c=document.getElementById('stars'),ctx=c.getContext('2d');let w,h,s=[];
