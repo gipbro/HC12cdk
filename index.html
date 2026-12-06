@@ -56,6 +56,7 @@ nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between
     border-color: rgba(255, 255, 255, 0.9);
     box-shadow: 0 30px 60px rgba(56, 189, 248, 0.25), inset 0 2px 10px rgba(255, 255, 255, 0.75);
 }
+
 .c-head{display:flex;align-items:center;gap:16px;margin-bottom:16px;position:relative;z-index:1}
 .c-icon{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,rgba(168,85,247,.45),rgba(56,189,248,.45));border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 1px rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
 .iphone-crystal .c-icon{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 8px 20px rgba(0,0,0,.25),inset 0 1px 2px rgba(255,255,255,.8)}
@@ -100,8 +101,8 @@ footer{text-align:center;padding:30px 20px;color:#94a3b8;font-size:13px;border-t
 <p class="c-desc">Thông báo nổi hiệu ứng Kính lỏng trong suốt giống iOS, viền phản chiếu 3D và thiết lập 1 chạm qua Shizuku.</p>
 </div>
 <div>
-<div class="specs"><span>📦 ~24 MB</span><span>🤖 Android 12+</span><span>⚡ Cần Shizuku</span></div>
-<button id="btn-hc" class="btn-glass" onclick="taiTrucTiepAPK('gipbro/th-ng-b-o-k-nh-l-ng-beta', 'btn-hc')">⬇️ Tải xuống HClass APK</button>
+<div class="specs"><span>📦 ~25 MB</span><span>🤖 Android 12+</span><span>⚡ Cần Shizuku</span></div>
+<a href="https://github.com" class="btn-glass">⬇️ Tải xuống HClass APK</a>
 </div>
 </div>
 <div class="card iphone-crystal">
@@ -111,7 +112,7 @@ footer{text-align:center;padding:30px 20px;color:#94a3b8;font-size:13px;border-t
 </div>
 <div>
 <div class="specs"><span>💎 Kính trong suốt</span><span>📱 Chuẩn iOS</span><span>⚡ Cần Shizuku</span></div>
-<button id="btn-rb" class="btn-glass" onclick="taiTrucTiepAPK('gipbro/CDK-Roblox-Booster', 'btn-rb')">⬇️ Tải xuống CDK Roblox Glass APK</button>
+<a href="https://github.com" class="btn-glass">⬇️ Tải xuống CDK Roblox Glass APK</a>
 </div>
 </div>
 </div>
@@ -119,39 +120,3 @@ footer{text-align:center;padding:30px 20px;color:#94a3b8;font-size:13px;border-t
 <h2>⚡ Hướng dẫn kích hoạt Shizuku trong 3 bước</h2>
 <div class="steps">
 <div class="step"><b>Bước 1: Cài đặt Shizuku</b><p>Tải ứng dụng Shizuku miễn phí trực tiếp từ cửa hàng Google Play về điện thoại của bạn.</p></div>
-<div class="step"><b>Bước 2: Bật Gỡ lỗi không dây</b><p>Vào <i>Cài đặt &gt; Tùy chọn nhà phát triển</i>, bật <b>Gỡ lỗi không dây</b> và ghép nối mã 6 số với Shizuku.</p></div>
-<div class="step"><b>Bước 3: Cấp quyền 1 chạm</b><p>Mở ứng dụng vừa tải, bấm nút <b>Chạy thiết lập tự động qua Shizuku</b> để cấp toàn bộ quyền chỉ với 1 chạm.</p></div>
-</div>
-</div>
-</div>
-<footer>© 2026 HC12cdk • Thiết kế Kính trong suốt chuẩn iPhone</footer>
-<script>
-const c=document.getElementById('stars'),ctx=c.getContext('2d');let w,h,s=[];
-function init(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;s=Array.from({length:120},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,v:Math.random()*.4+.1}))}
-function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle='#fff';s.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();p.y-=p.v;if(p.y<0)p.y=h});requestAnimationFrame(draw)}
-window.onresize=init;init();draw();
-
-async function taiTrucTiepAPK(repo, btnId) {
-  const btn = document.getElementById(btnId);
-  const oldText = btn.innerHTML;
-  btn.innerHTML = '⏳ Đang tải tệp APK...';
-  try {
-    const res = await fetch('https://github.com' + repo + '/releases/latest');
-    if (!res.ok) throw new Error('Chưa có bản phát hành');
-    const data = await res.json();
-    const apk = data.assets.find(a => a.name.toLowerCase().endsWith('.apk'));
-    if (apk) {
-      btn.innerHTML = '✅ Đang tải xuống...';
-      window.location.href = apk.browser_download_url;
-      setTimeout(() => { btn.innerHTML = oldText; }, 3000);
-      return;
-    }
-    throw new Error('Không tìm thấy file .apk');
-  } catch (err) {
-    btn.innerHTML = oldText;
-    alert('Chưa tìm thấy tệp .APK! Bạn hãy kiểm tra xem đã đính kèm file đuôi .apk lên mục Releases của kho ' + repo + ' chưa nhé.');
-  }
-}
-</script>
-</body>
-</html>
