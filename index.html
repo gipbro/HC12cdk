@@ -117,11 +117,11 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:14px 0 0}
       <div class="icon">HC</div>
       <div>
         <h2>HClass Liquid Glass</h2>
-        <p class="meta" id="meta">hcglass.apk · 24,5 MB · Android 10+</p>
+        <p class="meta" id="meta">hcglass.6.apk · 124,5 MB · v1.7 · Android 10+</p>
       </div>
     </div>
     <p class="desc">Giao diện kính lỏng trong suốt kiểu iPhone cho máy Android của bạn. Cần bật Shizuku trước khi dùng (xem hướng dẫn bên dưới).</p>
-    <a class="btn" id="dl" href="https://github.com/gipbro/HC12cdk/releases/latest/download/hcglass.apk" download="hcglass.apk">Tải về hcglass.apk</a>
+    <a class="btn" id="dl" href="https://github.com/gipbro/th-ng-b-o-k-nh-l-ng-beta/releases/download/v1.7/hcglass.6.apk" download="hcglass.apk">Tải về hcglass.apk</a>
   </section>
 
   <section class="card glass">
@@ -179,14 +179,8 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:14px 0 0}
     document.getElementById("tiktok").className += " hot";
   }
 
-  /* Tự nhận tài khoản và repo từ địa chỉ trang */
-  var OWNER = "", REPO = "";
-  var gh = location.hostname.match(/^([^.]+)\.github\.io$/i);
-  if (gh) {
-    OWNER = gh[1];
-    var seg = location.pathname.split("/")[1];
-    REPO = (seg && !/\./.test(seg)) ? seg : gh[1] + ".github.io";
-  }
+  /* Repo chứa Releases */
+  var OWNER = "gipbro", REPO = "th-ng-b-o-k-nh-l-ng-beta";
 
   /* Tự lấy bản APK mới nhất từ GitHub Releases */
   if (OWNER) {
