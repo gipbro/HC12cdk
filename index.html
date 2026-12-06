@@ -34,7 +34,7 @@ body{min-height:100vh;overflow-x:hidden}
     0 24px 60px rgba(0,0,0,.55);
   overflow:hidden;
 }
-.glass::before{ /* điểm sáng phản chiếu */
+.glass::before{
   content:"";position:absolute;left:-10%;top:-60%;width:120%;height:100%;pointer-events:none;
   background:radial-gradient(ellipse at 30% 100%,rgba(255,255,255,.22),rgba(255,255,255,0) 60%);
   opacity:.55;
@@ -107,28 +107,23 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:14px 0 0}
     <p class="sub">Kho ứng dụng cho Android 10 trở lên</p>
   </header>
 
-  <!-- Lưu ý TikTok -->
   <section class="note glass" id="tiktok" role="note">
     <div class="ic">!</div>
     <p><b>Vào từ TikTok?</b> Trình duyệt trong TikTok thường chặn tải tệp. Hãy bấm dấu <b>⋯</b> ở góc màn hình, chọn <b>Mở bằng trình duyệt</b> rồi chọn <b>Chrome</b> để tải ứng dụng.</p>
   </section>
 
-  <!-- HClass Liquid Glass -->
   <section class="card glass">
     <div class="row">
       <div class="icon">HC</div>
       <div>
         <h2>HClass Liquid Glass</h2>
-        <p class="meta">hcglass.apk · 24,5 MB · Android 10+</p>
+        <p class="meta" id="meta">hcglass.apk · 24,5 MB · Android 10+</p>
       </div>
     </div>
     <p class="desc">Giao diện kính lỏng trong suốt kiểu iPhone cho máy Android của bạn. Cần bật Shizuku trước khi dùng (xem hướng dẫn bên dưới).</p>
-    <!-- Link tải: đặt hcglass.apk cùng thư mục với index.html, hoặc thay bằng link Releases trực tiếp
-         dạng https://github.com/USER/REPO/releases/download/TAG/hcglass.apk -->
     <a class="btn" id="dl" href="hcglass.apk" download="hcglass.apk">Tải về hcglass.apk</a>
   </section>
 
-  <!-- CDK App Glass UI -->
   <section class="card glass">
     <div class="row">
       <div class="icon soon">CDK</div>
@@ -142,7 +137,6 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:14px 0 0}
     <span class="btn off" aria-disabled="true">Chưa có bản tải</span>
   </section>
 
-  <!-- Shizuku -->
   <section class="card glass guide">
     <h2>Bật Shizuku trong 3 bước</h2>
     <p class="lead">Shizuku cho phép HClass đổi giao diện hệ thống mà không cần root.</p>
@@ -180,10 +174,40 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:14px 0 0}
 
 <script>
 (function(){
-  /* Nhận biết trình duyệt trong TikTok để nhấn mạnh lưu ý */
   var ua = navigator.userAgent || "";
   if (/musical_ly|BytedanceWebview|TikTok|trill|Bytedance/i.test(ua)) {
     document.getElementById("tiktok").className += " hot";
+  }
+
+  /* Tự nhận tài khoản và repo từ địa chỉ trang */
+  var OWNER = "", REPO = "";
+  var gh = location.hostname.match(/^([^.]+)\.github\.io$/i);
+  if (gh) {
+    OWNER = gh[1];
+    var seg = location.pathname.split("/")[1];
+    REPO = (seg && !/\./.test(seg)) ? seg : gh[1] + ".github.io";
+  }
+
+  /* Tự lấy bản APK mới nhất từ GitHub Releases */
+  if (OWNER) {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", "https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases/latest");
+    xhr.onload = function(){
+      try {
+        var rel = JSON.parse(xhr.responseText), asset = null, i;
+        for (i = 0; i < (rel.assets || []).length; i++) {
+          if (/\.apk$/i.test(rel.assets[i].name)) { asset = rel.assets[i]; break; }
+        }
+        if (!asset) return;
+        var dl = document.getElementById("dl");
+        dl.href = asset.browser_download_url;
+        dl.setAttribute("download", asset.name);
+        var mb = (asset.size / 1048576).toFixed(1).replace(".", ",");
+        document.getElementById("meta").textContent =
+          asset.name + " · " + mb + " MB · " + (rel.tag_name || "") + " · Android 10+";
+      } catch (e) {}
+    };
+    xhr.send();
   }
 
   /* Sao chép lệnh ADB */
@@ -218,7 +242,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:14px 0 0}
     for (var i=0;i<n;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:rnd(.3,1.5),p:rnd(0,6.28),s:rnd(.6,2.4),h:Math.random()<.2?210:(Math.random()<.2?35:0)});
     disk = [];
     for (var j=0;j<1100;j++){
-      var u = Math.random(); var r = 1.25 + u*u*2.6; /* bán kính (đơn vị = bán kính hố đen) */
+      var u = Math.random(); var r = 1.25 + u*u*2.6;
       disk.push({r:r, a:rnd(0,6.283), w:1/Math.pow(r,1.5), z:rnd(.4,1.4), l:rnd(.4,1)});
     }
   }
@@ -226,7 +250,6 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:14px 0 0}
   function draw(t){
     cx.fillStyle = "#000"; cx.fillRect(0,0,W,H);
 
-    /* sao */
     for (var i=0;i<stars.length;i++){
       var s = stars[i];
       var tw = reduce ? .7 : .5 + .5*Math.sin(t*.001*s.s + s.p);
@@ -236,7 +259,6 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:14px 0 0}
     }
     cx.globalAlpha = 1;
 
-    /* hố đen */
     var R = Math.min(W,H)*.1, cxp = W*.5, cyp = H*.22, tilt = .32, rot = t*.0004;
 
     var halo = cx.createRadialGradient(cxp,cyp,R*.9,cxp,cyp,R*5);
@@ -252,15 +274,14 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:14px 0 0}
         var x = cxp + Math.cos(ang)*d.r*R*1.0;
         var y = cyp + sy*d.r*R*tilt;
         var heat = 1 - (d.r-1.25)/2.9;
-        var dop = .65 + .35*Math.cos(ang);           /* một bên sáng hơn (hiệu ứng Doppler) */
+        var dop = .65 + .35*Math.cos(ang);
         cx.fillStyle = "hsla("+(18+heat*30)+",100%,"+(55+heat*30)+"%,"+(d.l*dop*.9)+")";
         cx.fillRect(x,y,d.z*1.3,d.z*1.3);
       }
       cx.globalCompositeOperation = "source-over";
     }
-    pts(false);                                       /* phần đĩa phía sau */
+    pts(false);
 
-    /* vòng ánh sáng uốn cong quanh hố đen */
     cx.lineWidth = Math.max(1.5,R*.07);
     var ring = cx.createLinearGradient(cxp-R,cyp,cxp+R,cyp);
     ring.addColorStop(0,"rgba(255,170,90,.55)"); ring.addColorStop(.5,"rgba(255,235,200,.95)"); ring.addColorStop(1,"rgba(255,140,60,.55)");
@@ -268,7 +289,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:14px 0 0}
 
     cx.fillStyle = "#000"; cx.beginPath(); cx.arc(cxp,cyp,R,0,6.283); cx.fill();
 
-    pts(true);                                        /* phần đĩa phía trước */
+    pts(true);
   }
 
   function loop(t){ draw(t); requestAnimationFrame(loop); }
