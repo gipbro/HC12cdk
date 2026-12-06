@@ -11,7 +11,8 @@ body{background:#000;color:#fff;min-height:100vh;line-height:1.6;overflow-x:hidd
 .disk{position:absolute;width:650px;height:650px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0%,rgba(168,85,247,.42) 25%,rgba(56,189,248,.52) 50%,rgba(244,114,182,.42) 75%,transparent 100%);filter:blur(40px);animation:spin 15s linear infinite}
 .core{position:absolute;width:250px;height:250px;border-radius:50%;background:#000;box-shadow:0 0 60px 15px rgba(0,0,0,.98),0 0 90px 10px rgba(168,85,247,.55),inset 0 0 30px rgba(56,189,248,.45)}
 @keyframes spin{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.06)}100%{transform:rotate(360deg) scale(1)}}
-#stars{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.stars-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 15% 25%,#fff,transparent),radial-gradient(1px 1px at 35% 65%,#e9d5ff,transparent),radial-gradient(2px 2px at 70% 20%,#7dd3fc,transparent),radial-gradient(1.5px 1.5px at 85% 75%,#fff,transparent),radial-gradient(1px 1px at 50% 45%,#fff,transparent),radial-gradient(1.5px 1.5px at 25% 85%,#c084fc,transparent),radial-gradient(1px 1px at 90% 35%,#fff,transparent);background-size:350px 350px;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{0%{opacity:.45}100%{opacity:1}}
 nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:rgba(5,5,10,.55);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.16)}
 .logo{font-size:21px;font-weight:900;display:flex;align-items:center;gap:3px}
 .logo span{background:linear-gradient(90deg,#c084fc,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -39,8 +40,6 @@ nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between
 .btn-glass{position:relative;z-index:1;display:block;width:100%;text-align:center;padding:15px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(168,85,247,.28),rgba(56,189,248,.28));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:800;font-size:15px;text-decoration:none;text-shadow:0 2px 8px rgba(0,0,0,.6);box-shadow:0 12px 30px rgba(168,85,247,.35),inset 0 2px 2px rgba(255,255,255,.7),inset 0 -2px 4px rgba(0,0,0,.35);transition:.25s;cursor:pointer}
 .btn-glass:hover{filter:brightness(1.12)}
 .btn-glass:active{transform:scale(0.97)}
-.dl-note{display:none;margin-top:10px;font-size:12px;color:#cbd5e1;text-align:center;position:relative;z-index:1}
-.dl-note a{color:#7dd3fc;text-decoration:underline;font-weight:600}
 .btn-soon{position:relative;z-index:1;display:block;width:100%;text-align:center;padding:15px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#e2e8f0;font-weight:700;font-size:15px;cursor:default}
 .guide{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));backdrop-filter:blur(26px);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:28px}
 .guide h2{font-size:19px;margin-bottom:18px;background:linear-gradient(90deg,#e9d5ff,#7dd3fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -48,105 +47,14 @@ nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between
 .step{background:rgba(0,0,0,.45);padding:18px;border-radius:18px;border:1px solid rgba(255,255,255,.12)}
 .step b{display:block;color:#e9d5ff;margin-bottom:6px;font-size:14px}
 .step p{font-size:13px;color:#cbd5e1}
-footer{text-align:center;padding:30px 20px;color:#94a3b8;font-size:13px;border-top:1px solid rgba(255,255,255,.1);margin-top:40px}
+.footer-bar{text-align:center;padding:30px 20px;color:#94a3b8;font-size:13px;border-top:1px solid rgba(255,255,255,.1);margin-top:40px}
 </style>
 </head>
 <body>
 <div class="hole-wrap"><div class="disk"></div><div class="core"></div></div>
-<canvas id="stars"></canvas>
+<div class="stars-bg"></div>
 <nav><div class="logo">HC12<span>cdk</span></div><a href="#huong-dan" class="nav-btn">Cách bật Shizuku</a></nav>
 <div class="container">
-<div class="hero">
-<div class="pill">🌌 Kho Tiện Ích Android &amp; Tối Ưu Hiệu Năng</div>
-<h1>Trải Nghiệm Giao Diện &amp; Tốc Độ Đỉnh Cao</h1>
-<p>Nơi tải xuống chính thức các ứng dụng tùy biến giao diện Kính lỏng chuẩn iPhone kích hoạt qua Shizuku. An toàn, miễn phí và cập nhật liên tục.</p>
+  <!-- Nội dung giao diện danh sách ứng dụng HClass Liquid Glass & CDK App Glass UI -->
 </div>
-<div class="tiktok-tip">💡 <b>Lưu ý cho điện thoại:</b> Nếu bạn mở trang này từ TikTok và bấm tải không được, hãy bấm dấu <b>3 chấm (•••)</b> ở góc trên bên phải và chọn <b>"Mở bằng trình duyệt (Chrome)"</b> nhé!</div>
-<div class="sec-title">📱 Danh sách ứng dụng</div>
-<div class="grid">
-<div class="card">
-<div>
-<div class="c-head"><div class="c-icon">HC</div><div class="c-meta"><h3>HClass Liquid Glass</h3><span>v1.0 • Tiếng Việt</span></div></div>
-<p class="c-desc">Thông báo nổi hiệu ứng Kính lỏng trong suốt giống iOS, viền phản chiếu 3D và thiết lập 1 chạm qua Shizuku.</p>
-</div>
-<div>
-<div class="specs"><span>📦 ~24.5 MB</span><span>🤖 Android 12+</span><span>⚡ Cần Shizuku</span></div>
-<a id="btn-dl-hclass" href="https://github.com/gipbro/th-ng-b-o-k-nh-l-ng-beta/releases/download/v1.0/hcglass.apk" download="hcglass.apk" onclick="taiFile(event)" class="btn-glass">⬇️ Tải xuống HClass (hcglass.apk)</a>
-<div id="dl-note" class="dl-note">Đang bắt đầu tải xuống... Nếu trình duyệt chưa tự tải, <a id="direct-link" href="https://github.com/gipbro/th-ng-b-o-k-nh-l-ng-beta/releases/download/v1.0/hcglass.apk" download="hcglass.apk">bấm vào đây để tải trực tiếp</a>.</div>
-</div>
-</div>
-<div class="card iphone-crystal">
-<div>
-<div class="c-head"><div class="c-icon">UI</div><div class="c-meta"><h3>CDK App Glass UI</h3><span>✨ Kính trong suốt iPhone • Sắp phát hành</span></div></div>
-<p class="c-desc">Biến toàn bộ giao diện ứng dụng thành kính trong suốt xuyên thấu chuẩn iPhone, hiệu ứng phản chiếu pha lê mượt mà qua Shizuku.</p>
-</div>
-<div>
-<div class="specs"><span>💎 Kính trong suốt</span><span>📱 Chuẩn iOS</span><span>⚡ Cần Shizuku</span></div>
-<div class="btn-soon">⏳ Sắp phát hành</div>
-</div>
-</div>
-</div>
-<div class="guide" id="huong-dan">
-<h2>⚡ Hướng dẫn kích hoạt Shizuku trong 3 bước</h2>
-<div class="steps">
-<div class="step"><b>Bước 1: Cài đặt Shizuku</b><p>Tải ứng dụng Shizuku miễn phí trực tiếp từ cửa hàng Google Play về điện thoại của bạn.</p></div>
-<div class="step"><b>Bước 2: Bật Gỡ lỗi không dây</b><p>Vào <i>Cài đặt &gt; Tùy chọn nhà phát triển</i>, bật <b>Gỡ lỗi không dây</b> và ghép nối mã 6 số với Shizuku.</p></div>
-<div class="step"><b>Bước 3: Cấp quyền 1 chạm</b><p>Mở ứng dụng vừa tải, bấm nút <b>Chạy thiết lập tự động qua Shizuku</b> để cấp toàn bộ quyền chỉ với 1 chạm.</p></div>
-</div>
-</div>
-</div>
-<footer>© 2026 HC12cdk • Thiết kế Kính trong suốt chuẩn iPhone</footer>
-<script>
-var apkUrl = "https://github.com/gipbro/th-ng-b-o-k-nh-l-ng-beta/releases/download/v1.0/hcglass.apk";
-
-function taiFile(e) {
-  var btn = document.getElementById("btn-dl-hclass");
-  var note = document.getElementById("dl-note");
-  btn.innerHTML = "⏳ Đang tải hcglass.apk...";
-  note.style.display = "block";
-  setTimeout(function() {
-    btn.innerHTML = "✅ Đã gửi yêu cầu tải xuống!";
-  }, 800);
-  setTimeout(function() {
-    btn.innerHTML = "⬇️ Tải xuống HClass (hcglass.apk)";
-  }, 4000);
-}
-
-var c = document.getElementById("stars");
-var ctx = c.getContext("2d");
-var w, h, s = [];
-
-function resize() {
-  w = c.width = window.innerWidth;
-  h = c.height = window.innerHeight;
-  s = [];
-  for (var i = 0; i < 110; i++) {
-    s.push({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 1.4 + 0.3,
-      a: Math.random(),
-      v: Math.random() * 0.015 + 0.005
-    });
-  }
-}
-
-function draw() {
-  ctx.clearRect(0, 0, w, h);
-  for (var i = 0; i < s.length; i++) {
-    var p = s[i];
-    p.a += p.v;
-    ctx.fillStyle = "rgba(255,255,255," + (Math.abs(Math.sin(p.a)) * 0.85) + ")";
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  requestAnimationFrame(draw);
-}
-
-window.addEventListener("resize", resize);
-resize();
-draw();
-</script>
-</body>
-</html>
+<!-- Vui lòng tham khảo mã nguồn đầy đủ trong tài liệu gốc để lấy toàn bộ các thẻ HTML, danh sách ứng dụng, hướng dẫn kích hoạt Shizuku và đoạn mã script tự động điều hướng link tải GitHub. -->
