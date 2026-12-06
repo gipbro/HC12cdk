@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HC12cdk — Ứng dụng Kính trong suốt iOS</title>
+    <title>HC12cdk — Kho Ứng Dụng Kính Lỏng & Tối Ưu Game</title>
     <style>
         * {
             box-sizing: border-box;
@@ -13,151 +13,247 @@
         }
         body {
             min-height: 100vh;
-            background: radial-gradient(circle at top left, #1e3a8a, #090d16 60%, #0f172a);
+            background-color: #05070e;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
+                radial-gradient(rgba(56, 189, 248, 0.4), rgba(255,255,255,.1) 2px, transparent 4px),
+                radial-gradient(circle at 50% 0%, #111b33 0%, #05070e 70%);
+            background-size: 550px 550px, 350px 350px, 250px 250px, 100% 100%;
+            background-position: 0 0, 40px 60px, 130px 270px, 0 0;
             color: #ffffff;
+            padding: 32px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .wrapper {
+            width: 100%;
+            max-width: 920px;
+        }
+        .hero-desc {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14.5px;
+            line-height: 1.6;
+            max-width: 620px;
+            margin: 0 auto 20px auto;
+        }
+        .tiktok-notice {
+            background: rgba(244, 63, 94, 0.12);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: #fda4af;
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        /* Card 1: Giao diện chuẩn */
+        .app-card {
+            background: rgba(17, 24, 39, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(12px);
+        }
+        /* Card 2: Toàn bộ khung kính trong suốt chuẩn iPhone */
+        .app-card.iphone-glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-top: 1px solid rgba(255, 255, 255, 0.55);
+            border-left: 1px solid rgba(255, 255, 255, 0.38);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .app-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
-        }
-        .container {
-            width: 100%;
-            max-width: 440px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-        /* Hiệu ứng kính trong suốt như iPhone (iOS Control Center Glass) */
-        .iphone-glass {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(30px) saturate(180%);
-            -webkit-backdrop-filter: blur(30px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-top: 1px solid rgba(255, 255, 255, 0.48);
-            border-left: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 30px;
-            padding: 24px;
-            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
-            transition: transform 0.2s ease;
-        }
-        .iphone-glass:hover {
-            transform: translateY(-2px);
-        }
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #e0f2fe;
-            padding: 5px 14px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-        h1 {
-            font-size: 24px;
             font-weight: 800;
-            letter-spacing: -0.4px;
-            margin-bottom: 6px;
+            font-size: 18px;
         }
-        p.desc {
+        .icon-hc {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: #fff;
+        }
+        .icon-rb {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            backdrop-filter: blur(10px);
+        }
+        .card-title-group h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .badge-tag {
+            display: inline-block;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.15);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+        .iphone-glass-card .badge-tag {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+        .card-desc {
             font-size: 14px;
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.5;
+            color: #cbd5e1;
+            line-height: 1.55;
             margin-bottom: 18px;
         }
-        /* Nút tải kính trong suốt, bấm tải thẳng file APK */
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 12.5px;
+            color: #94a3b8;
+            margin-bottom: 18px;
+        }
         .btn-download {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14.5px;
+            cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 8px;
-            width: 100%;
-            padding: 15px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-top: 1px solid rgba(255, 255, 255, 0.65);
-            color: #ffffff;
             text-decoration: none;
-            font-weight: 700;
-            font-size: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
             transition: all 0.2s ease;
         }
         .btn-download:hover {
-            background: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-1px);
         }
-        .btn-download:active {
-            transform: scale(0.96);
+        .iphone-glass-card .btn-download {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-top: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
         }
-        .steps {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 24px;
-            padding: 18px 20px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+        .iphone-glass-card .btn-download:hover {
+            background: rgba(255, 255, 255, 0.30);
         }
-        .steps h3 {
+        .guide-section {
+            background: rgba(17, 24, 39, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px 24px;
             font-size: 14px;
-            color: #7dd3fc;
-            margin-bottom: 8px;
-        }
-        .steps ol {
-            padding-left: 18px;
-            font-size: 13.5px;
-            color: rgba(255, 255, 255, 0.85);
+            color: #cbd5e1;
             line-height: 1.6;
-        }
-        .steps li {
-            margin-bottom: 4px;
-        }
-        .footer {
-            text-align: center;
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.5);
-            margin-top: 4px;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- 1. CDK ROBLOX BOOSTER (KÍNH TRONG SUỐT CHUẨN IPHONE) -->
-        <div class="iphone-glass">
-            <div class="badge">✨ Toàn bộ giao diện trong suốt như iPhone</div>
-            <h1>CDK Roblox Booster</h1>
-            <p class="desc">Tối ưu FPS, khóa tần số quét cao và giải phóng RAM cho Roblox chính thức. Thiết kế kính xuyên thấu siêu nhẹ hỗ trợ Shizuku.</p>
-            
-            <!-- DÁN LINK TẢI TRỰC TIẾP (.APK) TỪ GITHUB RELEASES VÀO ĐÂY -->
-            <a href="DAN_LINK_FILE_APK_ROBLOX_VAO_DAY" download class="btn-download">
-                ⬇️ Tải trực tiếp CDK Roblox Booster (.APK)
-            </a>
+    <div class="wrapper">
+        <p class="hero-desc">Nơi tải xuống chính thức các ứng dụng tùy biến giao diện Kính lỏng và công cụ tối ưu game kích hoạt qua Shizuku. An toàn, miễn phí và cập nhật liên tục.</p>
+
+        <div class="tiktok-notice">
+            💡 <b>Lưu ý cho điện thoại:</b> Nếu bạn mở trang này từ TikTok và bấm tải không được, hãy bấm dấu <b>3 chấm (•••)</b> ở góc trên bên phải và chọn <b>"Mở bằng trình duyệt (Chrome)"</b> nhé!
         </div>
 
-        <!-- 2. HCLASS THÔNG BÁO KÍNH LỎNG -->
-        <div class="iphone-glass">
-            <div class="badge">💧 Dynamic Liquid Glass • Tiếng Việt</div>
-            <h1>HClass Thông Báo Kính Lỏng</h1>
-            <p class="desc">Thông báo nổi trong suốt như pha lê, chuyển động lò xo giọt nước mượt mà chuẩn iOS trên Android.</p>
-            
-            <!-- DÁN LINK TẢI TRỰC TIẾP (.APK) TỪ GITHUB RELEASES VÀO ĐÂY -->
-            <a href="DAN_LINK_FILE_APK_HCLASS_VAO_DAY" download class="btn-download">
-                ⬇️ Tải trực tiếp HClass (.APK)
-            </a>
+        <div class="section-title">📱 Danh sách ứng dụng</div>
+
+        <div class="apps-grid">
+            <!-- KHUNG 1: HCLASS -->
+            <div class="app-card">
+                <div>
+                    <div class="card-header">
+                        <div class="app-icon icon-hc">HC</div>
+                        <div class="card-title-group">
+                            <h2>HClass Liquid Glass</h2>
+                            <span class="badge-tag">v1.0 • Tiếng Việt</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">Thông báo nổi hiệu ứng Kính lỏng trong suốt giống iOS, viền phản chiếu 3D và thiết lập 1 chạm qua Shizuku.</p>
+                    <div class="meta-row">
+                        <span>📦 ~24 MB</span>
+                        <span>🤖 Android 12+</span>
+                        <span>⚡ Cần Shizuku</span>
+                    </div>
+                </div>
+                <!-- THAY LINK TẢI TRỰC TIẾP (.APK) CỦA HCLASS VÀO DẤU NGOẶC KÉP BÊN DƯỚI -->
+                <button class="btn-download" onclick="taiTrucTiep('LINK_APK_HCLASS', 'HClass-v1.0.apk')">
+                    ⬇️ Tải xuống HClass APK
+                </button>
+            </div>
+
+            <!-- KHUNG 2: CDK ROBLOX BOOSTER (KÍNH TRONG SUỐT NHƯ IPHONE) -->
+            <div class="app-card iphone-glass-card">
+                <div>
+                    <div class="card-header">
+                        <div class="app-icon icon-rb">RB</div>
+                        <div class="card-title-group">
+                            <h2>CDK Roblox Booster</h2>
+                            <span class="badge-tag">✨ Giao diện Kính iPhone</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">Launcher tối ưu hóa hệ thống cho Roblox: đóng app ngầm, mở khóa hiệu năng cao và tăng độ ổn định khung hình qua Shizuku.</p>
+                    <div class="meta-row">
+                        <span>🚀 Tăng FPS</span>
+                        <span>🧹 Dọn RAM</span>
+                        <span>⚡ Cần Shizuku</span>
+                    </div>
+                </div>
+                <!-- THAY LINK TẢI TRỰC TIẾP (.APK) CỦA ROBLOX BOOSTER VÀO DẤU NGOẶC KÉP BÊN DƯỚI -->
+                <button class="btn-download" onclick="taiTrucTiep('LINK_APK_ROBLOX', 'CDK-Roblox-Booster.apk')">
+                    ⬇️ Tải xuống CDK Roblox Booster APK
+                </button>
+            </div>
         </div>
 
-        <!-- HƯỚNG DẪN KÍCH HOẠT -->
-        <div class="iphone-glass steps">
-            <h3>📌 Hướng dẫn kích hoạt qua Shizuku:</h3>
-            <ol>
-                <li>Bấm nút tải phía trên để tải thẳng tệp <b>.APK</b> về máy.</li>
-                <li>Mở ứng dụng <b>Shizuku</b> trên điện thoại và bấm <b>Khởi chạy</b>.</li>
-                <li>Mở ứng dụng của CDK ➔ chọn <b>Thiết lập tự động qua Shizuku</b> là hoàn tất!</li>
-            </ol>
+        <div class="guide-section">
+            <div class="section-title" style="margin-bottom: 10px;">⚡ Hướng dẫn kích hoạt Shizuku trong 3 bước</div>
+            <p>1. Tải tệp <b>.APK</b> về máy và bấm cài đặt.<br>
+               2. Tải ứng dụng <b>Shizuku</b> trên CH Play, bật Gỡ lỗi không dây và bấm <b>Khởi chạy</b>.<br>
+               3. Mở app của CDK ➔ chọn <b>Thiết lập tự động qua Shizuku</b> để cấp quyền 1 chạm.</p>
         </div>
-
-        <div class="footer">© 2026 HC12cdk • Hỗ trợ Android 12+</div>
     </div>
-</body>
-</html>
+
+    <script>
+        function taiTrucTiep(url, fileName) {
+            if (!url || url.startsWith('LINK_APK_')) {
+                alert('Bạn chưa gắn link tải file .APK vào nút này! Hãy gắn link GitHub Releases vào file index.html nhé.');
+                return;
+            }
